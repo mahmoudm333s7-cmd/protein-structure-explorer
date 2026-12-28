@@ -105,3 +105,14 @@ first model only, does not repair or validate the model, does not handle
 alternate conformations beyond Biopython's defaults, and its Ramachandran plot
 has no reference contours. For real work use MolProbity, DSSP, PyMOL or
 ChimeraX.
+
+## Salt-bridge candidate screening
+
+Use `--salt-bridges` to write a distance-based list of possible contacts between charged Arg/Lys and Asp/Glu side-chain atoms:
+
+```bash
+python -m pdb_explorer --pdb data/1crn.pdb --salt-bridges --salt-bridge-cutoff 4.0 --out-prefix out/1crn
+```
+
+This writes `*_salt_bridge_candidates.tsv`. It is a geometric candidate screen only: protonation state, solvent, hydrogen positions, side-chain orientation and local environment are not modeled. Do not interpret each listed pair as a confirmed salt bridge.
+
