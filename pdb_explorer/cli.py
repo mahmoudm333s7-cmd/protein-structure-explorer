@@ -15,7 +15,8 @@ import argparse
 import os
 import sys
 
-from .contacts import contacts_per_residue, residue_contacts, write_contacts_tsv\nfrom .interactions import salt_bridge_candidates, write_salt_bridges_tsv
+from .contacts import contacts_per_residue, residue_contacts, write_contacts_tsv
+from .interactions import salt_bridge_candidates, write_salt_bridges_tsv
 from .ramachandran import phi_psi_angles, plot_ramachandran
 from .structure import download_structure, load_structure, summary
 
@@ -35,7 +36,9 @@ def build_parser():
         action="store_true",
         help="also count residues joined by a peptide bond (skipped by default)",
     )
-    parser.add_argument("--out-prefix", default="out/structure", help="prefix for the output files")\n    parser.add_argument("--salt-bridges", action="store_true", help="write distance-based Arg/Lys–Asp/Glu salt-bridge candidates")\n    parser.add_argument("--salt-bridge-cutoff", type=float, default=4.0, help="candidate atom-distance cutoff in angstrom (default 4.0)")
+    parser.add_argument("--out-prefix", default="out/structure", help="prefix for the output files")
+    parser.add_argument("--salt-bridges", action="store_true", help="write distance-based Arg/Lys–Asp/Glu salt-bridge candidates")
+    parser.add_argument("--salt-bridge-cutoff", type=float, default=4.0, help="candidate atom-distance cutoff in angstrom (default 4.0)")
     return parser
 
 
@@ -72,7 +75,13 @@ def main(argv=None):
         busiest = contacts_per_residue(contacts)[:3]
         print("  most connected: " + ", ".join(f"{label} ({count})" for label, count in busiest))
 
-    if args.salt_bridges:\n        candidates = salt_bridge_candidates(structure, cutoff=args.salt_bridge_cutoff)\n        salt_path = write_salt_bridges_tsv(candidates, args.out_prefix + "_salt_bridge_candidates.tsv")\n        print(f"salt-bridge candidates: {len(candidates)} (distance screen only; not chemically validated)")\n        print(f"wrote {salt_path}")\n\n    angles = phi_psi_angles(structure)
+    if args.salt_bridges:
+        candidates = salt_bridge_candidates(structure, cutoff=args.salt_bridge_cutoff)
+        salt_path = write_salt_bridges_tsv(candidates, args.out_prefix + "_salt_bridge_candidates.tsv")
+        print(f"salt-bridge candidates: {len(candidates)} (distance screen only; not chemically validated)")
+        print(f"wrote {salt_path}")
+
+    angles = phi_psi_angles(structure)
     print(f"ramachandran: {len(angles)} residues with both backbone angles")
 
     out_dir = os.path.dirname(os.path.abspath(args.out_prefix))
